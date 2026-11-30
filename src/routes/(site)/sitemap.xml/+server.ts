@@ -12,6 +12,7 @@ const STATIC_PATHS = [
 	"/terms",
 	"/how-long-to-wait-before-buying",
 	"/self-hosted-gift-list",
+	"/camelcamelcamel-alternative",
 ]
 
 type SitemapEntry = { path: string; lastmod?: string }
