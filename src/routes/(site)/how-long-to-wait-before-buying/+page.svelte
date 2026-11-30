@@ -21,7 +21,7 @@ const buyOn = $derived.by(() => {
 
 <Seo
   title="How long should I wait before buying this?"
-  description="Type a price and get the date you can buy the item. The rule: wait 3 days for every $100, and at least one day for anything."
+  description="A 30-day rule calculator that scales with the price: type a price and get the date you can buy the item. Wait 3 days for every $100, and at least one day for anything."
   path="/how-long-to-wait-before-buying"
 />
 
@@ -58,6 +58,12 @@ const buyOn = $derived.by(() => {
       The 24-hour rule waits one day before any non-essential purchase. The 30-day rule waits a month.
       Both use one number for every price: a day is short for a laptop, and a month is long for a phone
       case.
+    </p>
+
+    <h2>Stop impulse buying with a waiting list</h2>
+    <p>
+      Instead of buying, write the item down with today's date. When the wait is over, check whether
+      you still want the item. If you don't, you saved the whole price.
     </p>
 
     <h2>Let an app keep the list</h2>

@@ -11,6 +11,7 @@ const STATIC_PATHS = [
 	"/privacy",
 	"/terms",
 	"/how-long-to-wait-before-buying",
+	"/self-hosted-gift-list",
 ]
 
 type SitemapEntry = { path: string; lastmod?: string }
