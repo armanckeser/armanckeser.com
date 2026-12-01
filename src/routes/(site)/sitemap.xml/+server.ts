@@ -4,16 +4,7 @@ import { absoluteUrl, escapeXml } from "$lib/seo"
 export const prerender = true
 
 /** Pages that are not posts. `lastmod` is omitted rather than faked. */
-const STATIC_PATHS = [
-	"/",
-	"/writing",
-	"/subscribe",
-	"/privacy",
-	"/terms",
-	"/how-long-to-wait-before-buying",
-	"/self-hosted-gift-list",
-	"/camelcamelcamel-alternative",
-]
+const STATIC_PATHS = ["/", "/writing", "/subscribe", "/privacy", "/terms"]
 
 type SitemapEntry = { path: string; lastmod?: string }
 
