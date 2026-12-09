@@ -1,16 +1,29 @@
 ---
-title: "How to make x.com links open xcancel automatically"
-description: "Open every x.com link in xcancel or twiiit without the X app: Sidestep on Android, Finicky on macOS, and why the network-wide version needs your own CA."
+title: "How to open x.com links in xcancel, and what to use while it's down"
+description: "xcancel is suspended. Swap x.com for twiiit.com instead, or make x.com links redirect on their own on Android, Mac, iPhone and PC."
 tags: [selfhosted, privacy, homelab]
 date: "2026-07-25"
 published: true
 ---
 
+## The short answer
+
+To open an x.com link without the X app or an account, change the domain and keep the rest of the link:
+
+- `x.com/user/status/123` becomes `twiiit.com/user/status/123`. twiiit sends you on to whichever Nitter instance is up at that moment. This is the one that works today.
+- `x.com/user/status/123` becomes `xcancel.com/user/status/123`, which is the same as typing `cancel` after the `x`. This is the usual trick, but xcancel is down right now.
+
+**xcancel is down as of 9 December 2026.** Every page shows "XCancel service is suspended" with HTTP 451. It stopped after X sent cease-and-desist letters to Nitter instances in late August, came back for a week, and went down again on 14 September, [per TechCrunch](https://techcrunch.com/2026/09/15/nitter-and-xcancel-are-dead-again-after-xs-latest-legal-actions/). twiiit still works. When I checked it listed 3 instances online, and a tweet link opened on nitter.tiekoetter.is.
+
+If twiiit fails too, open the original x.com link in a private window. Single posts still load without logging in, with only a few replies, according to [TwitterAPI.io's test](https://twitterapi.io/blog/xcancel-alternative).
+
+To stop doing it by hand, the rest of this post sets up an automatic redirect on each platform: [Android](#android), [macOS](#macos), [iOS](#ios), [Windows and Linux](#windows-and-linux). The first two sections explain why there is no network-wide way to do it.
+
 ## Contents
 
 ## Typing cancel into the address bar
 
-I don't have a Twitter account I use and I don't want the app, but Bluesky never took hold as the place the tech conversation happens, so people I know keep sending me x.com links anyway, from Slack and Signal and everywhere else. My method until now has been to tap the link, go up to the address bar, and add `cancel` after the `x`, which turns x.com into [xcancel.com](https://xcancel.com) and gives me the tweet with no account and no app. It works fine. Doing it by hand a few times a week for a year is also exactly the sort of small friction that eventually annoys you into automating it, so I sent Claude off on a research mission.
+I don't have a Twitter account I use and I don't want the app, but Bluesky never took hold as the place the tech conversation happens, so people I know keep sending me x.com links anyway, from Slack and Signal and everywhere else. My method until now has been to tap the link, go up to the address bar, and add `cancel` after the `x`, which turns x.com into [xcancel.com](https://xcancel.com) and gives me the tweet with no account and no app. It works fine. Doing it by hand a few times a week for a year is also exactly the sort of small friction that eventually annoys you into automating it, so I sent Claude off on a research mission. (That was in July 2026, before xcancel went down. The steps below now point at twiiit, and you can put xcancel back if it returns.)
 
 What I wanted was the network-level version, one change on the Pi that already runs AdGuard, fixing every device in the house at once. That turned out to be considerably harder than I expected, and the reason it is hard is interesting enough to write down.
 
@@ -38,9 +51,7 @@ Install it through Obtainium pointed at the repo, or from IzzyOnDroid as `com.bl
 
 Now the part that actually blocks people. If the X app is installed, go to Settings, Apps, X, Open by default, and turn off "Open supported links". Android 12 and up verifies x.com against a file X publishes at `/.well-known/assetlinks.json`, and a [verified handler](https://developer.android.com/training/app-links/verify-android-applinks) outranks anything you approved by hand, so Sidestep will not get a look at the link until that toggle is off. Uninstalling X does the job too.
 
-After that, set Sidestep as the handler for those domains, turn on the Twitter to Nitter redirect, pick xcancel in the instance picker, and enable immediate navigation.
-
-To use twiiit instead of a fixed instance, open Alternative Frontends, go to Twitter / X, and type `twiiit.com` into the Nitter Instance field instead of picking from the list. The field takes any domain, and Sidestep keeps the path, so `x.com/user/status/123` goes to `twiiit.com/user/status/123`, and twiiit forwards that to whichever instance is up. The trade-off is covered in [the instances section](#the-instances-are-the-fragile-part) below.
+After that, set Sidestep as the handler for those domains, turn on the Twitter to Nitter redirect, and enable immediate navigation. For the instance, open Alternative Frontends, go to Twitter / X, and type `twiiit.com` into the Nitter Instance field instead of picking from the list. xcancel is still in that list but it is suspended, so picking it gets you the suspension page. The field takes any domain, and Sidestep keeps the path, so `x.com/user/status/123` goes to `twiiit.com/user/status/123`, and twiiit forwards that to whichever instance is up. The trade-off is covered in [the instances section](#the-instances-are-the-fragile-part) below.
 
 Test it from Slack or Reddit and not from Chrome. Chrome working proves very little, since Chrome was never the hard case.
 
@@ -48,9 +59,9 @@ If you would rather write the rule yourself than rely on a service list, [URLChe
 
 ```json
 {
-  "X to xcancel": {
+  "X to twiiit": {
     "regex": "^https?://(?:[a-z0-9-]+\\.)?(?:twitter|x)\\.com/(.*)",
-    "replacement": "https://xcancel.com/$1",
+    "replacement": "https://twiiit.com/$1",
     "enabled": "true"
   }
 }
@@ -70,7 +81,7 @@ export default {
     {
       match: ["x.com/*", "twitter.com/*", "*.x.com/*", "*.twitter.com/*"],
       url: (url) => {
-        url.host = "xcancel.com";
+        url.host = "twiiit.com";
         return url;
       },
     },
@@ -96,6 +107,24 @@ Both have Finicky equivalents that intercept at the OS level, BrowserTamer and L
 
 Nitter mostly died in early 2024 when X removed guest accounts, which is what the old instances relied on to read anything without logging in. Ars Technica [covered it at the time](https://arstechnica.com/tech-policy/2024/02/twitter-front-end-nitter-dies-as-musk-wins-war-against-third-party-services/), and the [issue thread](https://github.com/zedeus/nitter/issues/983) where it got worked out is still there if you want the unhappy version. The instances still standing run on real authenticated accounts, so whoever operates them is cycling banned accounts on your behalf, continuously. Assume whichever one you pick will eventually go dark, and know where the [instance list](https://github.com/zedeus/nitter/wiki/Instances) is.
 
-xcancel is the most active survivor and it is in LibRedirect's default instance list. [twiiit.com](https://twiiit.com/) is a different thing, a meta-redirector that pings instances every few minutes and forwards you to one that is up, preserving the path, so `twiiit.com/user/status/123` lands you on the same tweet wherever it sends you. It is not in LibRedirect's default list, so add it as a custom rule there, or type it into Sidestep's instance field as described in the Android section, if you would rather have round-robin than a fixed instance.
+xcancel was the most active survivor until it was suspended in September 2026, and the Nitter repository itself is now archived on GitHub. [twiiit.com](https://twiiit.com/) is a different thing, a meta-redirector that pings instances every five minutes and forwards you to one that is up, preserving the path, so `twiiit.com/user/status/123` lands you on the same tweet wherever it sends you. It is not in LibRedirect's default list, so add it as a custom rule there, or type it into Sidestep's instance field as described in the Android section.
 
-If you pin xcancel and it goes down, you find out by tapping a link and getting nothing, then you go and edit config. With twiiit you mostly just notice that a page took an extra second.
+If you pin a single instance and it goes down, you find out by tapping a link and getting nothing, then you go and edit config. With twiiit you mostly just notice that a page took an extra second. That is why every rule above now points at twiiit.
+
+## Questions
+
+### Why does xcancel say the service is suspended?
+
+Legal pressure from X. The page says "due to a new development in the ongoing legal proceedings, we are required to suspend this service again until further notice." Nothing is wrong on your side, and there is no setting that gets around it.
+
+### What is the best xcancel alternative right now?
+
+twiiit.com, used the same way: swap the domain and keep the path. It does not host anything itself, it forwards you to a working Nitter instance, so it keeps working as long as any public instance does. If you want to pick one by hand, [LibRedirect's instance list](https://github.com/libredirect/instances) is a starting point, though it still lists xcancel.
+
+### Is xcancel a fork of Nitter?
+
+Yes. It runs a fork of [Nitter](https://github.com/zedeus/nitter), which is why it takes the same URL paths X does.
+
+### Can I redirect x.com for my whole network with DNS or AdGuard?
+
+Not without running your own certificate authority and installing it on every device, and Android apps ignore user-installed authorities anyway. The [network-level section](#the-network-level-version-and-why-i-gave-up-on-it) has the details.
