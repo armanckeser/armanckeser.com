@@ -20,6 +20,8 @@
 
 	<!-- Load local font CSS file -->
 	<link rel="stylesheet" href="%sveltekit.assets%/fonts/fonts.css" />
+	<!-- Don't count the studio (/cms). no_onload is GoatCounter's own setting. -->
+	<script>if (location.pathname.startsWith("/cms")) window.goatcounter = { no_onload: true }</script>
 	<script data-goatcounter="https://armanckeser.goatcounter.com/count"
 		async src="//gc.zgo.at/count.js"></script>
 

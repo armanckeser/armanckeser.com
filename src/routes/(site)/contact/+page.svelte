@@ -1,0 +1,9 @@
+<!-- Contact links live on the home page. GitHub Pages can't send a 301, and Google treats
+     an instant meta refresh as a permanent redirect. -->
+<svelte:head>
+	<meta http-equiv="refresh" content="0; url=https://armanckeser.com/" />
+	<link rel="canonical" href="https://armanckeser.com/" />
+	<meta name="robots" content="noindex" />
+</svelte:head>
+
+<p>This page moved to <a href="https://armanckeser.com/">https://armanckeser.com/</a>.</p>
