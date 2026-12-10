@@ -1,30 +1,12 @@
 import { describe, expect, it } from "vitest"
 import { posterAt, stars } from "../shelf"
-import { fieldOf, itemsOf, parseBooks, parseFilms } from "./feeds"
+import { fieldOf, itemsOf, parseFilms } from "./feeds"
+import { parseBooks } from "./hardcover"
 
 const letterboxd = `<rss><channel><title>Letterboxd - Someone</title>
 <item> <title>The Odyssey, 2026 - ★★★★★</title> <link>https://letterboxd.com/someone/film/the-odyssey/</link> <letterboxd:watchedDate>2026-09-04</letterboxd:watchedDate> <letterboxd:rewatch>No</letterboxd:rewatch> <letterboxd:filmTitle>The Odyssey</letterboxd:filmTitle> <letterboxd:filmYear>2026</letterboxd:filmYear> <letterboxd:memberRating>5.0</letterboxd:memberRating> <description><![CDATA[ <p><img src="https://a.ltrbxd.com/resized/film-poster/1/2/3-the-odyssey-0-600-0-900-crop.jpg?v=abc"/></p> <p>Watched on Friday.</p> ]]></description> </item>
 <item> <title>Tom &amp; Jerry, 1992</title> <link>https://letterboxd.com/someone/film/tom-and-jerry/</link> <letterboxd:watchedDate>2026-09-27</letterboxd:watchedDate> <letterboxd:rewatch>Yes</letterboxd:rewatch> <letterboxd:filmTitle>Tom &amp; Jerry</letterboxd:filmTitle> <letterboxd:filmYear>1992</letterboxd:filmYear> <description><![CDATA[ <p>Watched on Sunday.</p> ]]></description> </item>
 <item> <title>Favourite heists</title> <link>https://letterboxd.com/someone/list/favourite-heists/</link> <description><![CDATA[ <p>A list.</p> ]]></description> </item>
-</channel></rss>`
-
-const goodreads = `<rss><channel>
-<item>
-  <title><![CDATA[Deploy Empathy: A Practical Guide]]></title>
-  <book_id>58612786</book_id>
-  <book_large_image_url><![CDATA[https://i.gr-assets.com/books/1l/58612786._SX318_.jpg]]></book_large_image_url>
-  <author_name>Michele   Hansen</author_name>
-  <user_rating>4</user_rating>
-  <user_read_at><![CDATA[Wed, 9 Sep 2026 00:00:00 -0700]]></user_read_at>
-</item>
-<item>
-  <title><![CDATA[Traction]]></title>
-  <book_id>22091581</book_id>
-  <book_large_image_url><![CDATA[https://s.gr-assets.com/assets/nophoto/book/111x148.png]]></book_large_image_url>
-  <author_name>Gabriel Weinberg</author_name>
-  <user_rating>0</user_rating>
-  <user_read_at><![CDATA[]]></user_read_at>
-</item>
 </channel></rss>`
 
 describe("reading a feed", () => {
@@ -34,10 +16,9 @@ describe("reading a feed", () => {
 
 	it("test_field_of_unwraps_cdata_and_decodes_entities", () => {
 		const [, entities] = itemsOf(letterboxd)
-		const [cdata] = itemsOf(goodreads)
 		expect(fieldOf(entities, "letterboxd:filmTitle")).toBe("Tom & Jerry")
-		expect(fieldOf(cdata, "title")).toBe(
-			"Deploy Empathy: A Practical Guide"
+		expect(fieldOf(entities, "description")).toBe(
+			"<p>Watched on Sunday.</p>"
 		)
 	})
 
@@ -77,27 +58,51 @@ describe("films", () => {
 })
 
 describe("books", () => {
+	const entry = (
+		title: string,
+		rating: number | null,
+		day: string | null
+	) => ({
+		rating,
+		last_read_date: day,
+		book: {
+			title,
+			slug: title.toLowerCase().replace(/ /g, "-"),
+			image: { url: `https://assets.hardcover.app/${title}.jpg` },
+			contributions: [{ author: { name: "Michele Hansen" } }],
+		},
+	})
+
 	it("test_parse_books_reads_rating_day_and_cover", () => {
-		const [book] = parseBooks(goodreads, false)
+		const [book] = parseBooks({
+			reading: [],
+			read: [entry("Deploy Empathy", 4.5, "2026-09-09")],
+		})
 		expect(book).toEqual({
-			title: "Deploy Empathy: A Practical Guide",
+			title: "Deploy Empathy",
 			author: "Michele Hansen",
-			rating: 4,
+			rating: 4.5,
 			reading: false,
 			read: "2026-09-09",
-			href: "https://www.goodreads.com/book/show/58612786",
-			cover: "https://i.gr-assets.com/books/1l/58612786._SX318_.jpg",
+			href: "https://hardcover.app/books/deploy-empathy",
+			cover: "https://assets.hardcover.app/Deploy Empathy.jpg",
 		})
 	})
 
-	it("test_parse_books_treats_zero_rating_and_placeholder_cover_as_absent", () => {
-		const [, book] = parseBooks(goodreads, false)
-		expect(book).toMatchObject({ rating: null, read: null, cover: null })
-	})
-
-	it("test_parse_books_on_the_reading_shelf_have_no_finish_day", () => {
-		const [book] = parseBooks(goodreads, true)
-		expect(book).toMatchObject({ reading: true, read: null })
+	it("test_parse_books_puts_reading_first_then_newest_finished_and_drops_undated", () => {
+		const books = parseBooks({
+			reading: [entry("Now", null, "2026-01-01")],
+			read: [
+				entry("Older", 3, "2026-01-02"),
+				entry("Undated", null, null),
+				entry("Newer", null, "2026-10-01"),
+			],
+		})
+		expect(books.map(b => [b.title, b.read, b.rating])).toEqual([
+			["Now", null, null],
+			["Newer", "2026-10-01", null],
+			["Older", "2026-01-02", 3],
+		])
 	})
 })
 

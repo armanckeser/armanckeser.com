@@ -92,12 +92,16 @@ ordinary tokens (`bg-background`, `text-accent`), not bring its own palette.
 
 ## Films and books
 
-`/api/films` and `/api/books` are built from the public RSS feeds of my Letterboxd diary
-and Goodreads shelves (`src/lib/server/feeds.ts`), which need no key. The member name and
-user id are in `src/lib/config.ts`. They are read when the site is built, so the daily
-rebuild is what picks up a new film or book.
+`/api/films` is built from the public RSS feed of my Letterboxd diary
+(`src/lib/server/feeds.ts`), which needs no key. `/api/books` is built from my Hardcover
+library through its API (`src/lib/server/hardcover.ts`), which needs a personal token with
+`read:me` and `read:library` in `HARDCOVER_TOKEN` (a repo secret for the deploy;
+exported in your shell locally). Goodreads retired its feeds in October 2026. Both are read when the site is
+built, so the daily rebuild is what picks up a new film or book. Hardcover tokens expire:
+when the books go stale, check the build log for `[Books]` and make a new one at
+hardcover.app/account/api.
 
-If a feed cannot be reached from the build machine, the endpoint serves the last list
+If a source cannot be reached from the build machine, the endpoint serves the last list
 committed in `src/lib/data/*.json` instead, so the section goes stale rather than
 missing. To refresh those snapshots, run the dev server and save the endpoints' output:
 

@@ -1,13 +1,11 @@
-import type { Book, Film } from "../shelf"
+import type { Film } from "../shelf"
 
 /**
- * Reads the public RSS feeds of Letterboxd and Goodreads. Neither service has
- * an open API, but both publish a member's activity as a feed, which needs no
- * key. The feeds are flat and regular, so they are read with a few patterns
- * rather than an XML parser.
+ * Reads the public RSS feed of Letterboxd. It has no open API, but it publishes
+ * a member's diary as a feed, which needs no key. The feed is flat and regular,
+ * so it is read with a few patterns rather than an XML parser. (Books come from
+ * Hardcover's API instead: see ./hardcover.)
  */
-
-const MONTHS = "JanFebMarAprMayJunJulAugSepOctNovDec"
 
 /** The body of each <item> in a feed. */
 export function itemsOf(xml: string): string[] {
@@ -34,15 +32,6 @@ export function fieldOf(item: string, tag: string): string {
 	if (!match) return ""
 	const cdata = match[1].match(/^\s*<!\[CDATA\[([\s\S]*?)\]\]>\s*$/)
 	return (cdata ? cdata[1] : decode(match[1])).trim()
-}
-
-/** "Tue, 29 Sep 2026 15:25:13 -0700" as the day it names, whatever the offset. */
-function dayOf(rfc822: string): string | null {
-	const match = rfc822.match(/(\d{1,2}) (\w{3}) (\d{4})/)
-	if (!match) return null
-	const month = MONTHS.indexOf(match[2]) / 3 + 1
-	if (!Number.isInteger(month) || month < 1) return null
-	return `${match[3]}-${String(month).padStart(2, "0")}-${match[1].padStart(2, "0")}`
 }
 
 /** Diary entries from a Letterboxd feed, most recently watched first. */
@@ -80,25 +69,6 @@ export function parseFilms(xml: string): Film[] {
 	)
 }
 
-/** The books on one Goodreads shelf, in the feed's order. */
-export function parseBooks(xml: string, reading: boolean): Book[] {
-	return itemsOf(xml).map((item): Book => {
-		const rating = Number.parseInt(fieldOf(item, "user_rating"), 10)
-		const cover = fieldOf(item, "book_large_image_url")
-		return {
-			title: fieldOf(item, "title"),
-			author: fieldOf(item, "author_name").replace(/\s+/g, " "),
-			// Goodreads writes "not rated" as 0.
-			rating: rating > 0 ? rating : null,
-			reading,
-			read: reading ? null : dayOf(fieldOf(item, "user_read_at")),
-			href: `https://www.goodreads.com/book/show/${fieldOf(item, "book_id")}`,
-			// Books without a cover get a shared placeholder, which is worse than none.
-			cover: cover && !cover.includes("nophoto") ? cover : null,
-		}
-	})
-}
-
 async function get(url: string): Promise<string> {
 	const res = await fetch(url, {
 		headers: {
@@ -113,22 +83,4 @@ async function get(url: string): Promise<string> {
 
 export async function fetchFilms(member: string): Promise<Film[]> {
 	return parseFilms(await get(`https://letterboxd.com/${member}/rss/`))
-}
-
-/** What is being read now, then what was finished, most recent first. */
-export async function fetchBooks(userId: string): Promise<Book[]> {
-	const shelf = (name: string, sort = "") =>
-		get(
-			`https://www.goodreads.com/review/list_rss/${userId}?shelf=${name}${sort}`
-		)
-	const [reading, read] = await Promise.all([
-		shelf("currently-reading"),
-		shelf("read", "&sort=date_read&order=d"),
-	])
-	return [
-		...parseBooks(reading, true),
-		...parseBooks(read, false)
-			.filter(book => book.read)
-			.sort((a, b) => (b.read ?? "").localeCompare(a.read ?? "")),
-	]
 }

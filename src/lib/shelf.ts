@@ -1,9 +1,9 @@
 /**
  * What I have been watching and reading, as the home page shows it.
  *
- * Both lists come from the public feeds of the services I already log to
- * (Letterboxd and Goodreads), read at build time by $lib/server/feeds and
- * served as JSON from /api/films and /api/books.
+ * Both lists come from the services I already log to, read at build time
+ * (Letterboxd's feed by $lib/server/feeds, Hardcover's API by
+ * $lib/server/hardcover) and served as JSON from /api/films and /api/books.
  */
 export type Film = {
 	title: string
@@ -22,7 +22,7 @@ export type Film = {
 export type Book = {
 	title: string
 	author: string
-	/** Out of five. Null when unrated. */
+	/** Out of five, in halves. Null when unrated. */
 	rating: number | null
 	/** On the currently-reading shelf. */
 	reading: boolean

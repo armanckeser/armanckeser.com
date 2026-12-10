@@ -6,7 +6,7 @@ import FilmStrip from "$lib/components/FilmStrip.svelte"
 import PostShelf from "$lib/components/PostShelf.svelte"
 import ProjectShelf from "$lib/components/ProjectShelf.svelte"
 import Seo from "$lib/components/Seo.svelte"
-import { goodreads, letterboxd } from "$lib/config"
+import { hardcover, letterboxd } from "$lib/config"
 import type { Project } from "$lib/projects"
 import { trackRooms } from "$lib/room.svelte"
 import type { Book, Film } from "$lib/shelf"
@@ -103,7 +103,7 @@ $effect(() => trackRooms())
   <div class="room band" data-room="books">
     <div class="container mx-auto px-4 md:px-8">
       <div class="mx-auto max-w-[85rem]">
-        <ContentSection title="~/books" id="books" link={{ href: `https://www.goodreads.com/user/show/${goodreads}`, label: "goodreads" }}>
+        <ContentSection title="~/books" id="books" link={{ href: `https://hardcover.app/@${hardcover}`, label: "hardcover" }}>
           <p class="sr-only">The books I am reading now, then the ones I finished most recently.</p>
         </ContentSection>
       </div>
