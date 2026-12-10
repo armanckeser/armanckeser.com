@@ -26,7 +26,7 @@ export const profiles = [
 export const letterboxd = "armanckeser"
 
 /** My Hardcover username: the books on the home page come from its library. */
-export const hardcover = "HC_USER"
+export const hardcover = "armanckeser"
 
 /**
  * My Buttondown username. Empty until the list exists: the signup form on

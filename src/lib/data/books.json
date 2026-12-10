@@ -1,21 +1,57 @@
 [
 	{
-		"title": "Getting to Yes: Negotiating Agreement Without Giving In",
-		"author": "Roger Fisher",
-		"rating": null,
-		"reading": true,
-		"read": null,
-		"href": "https://www.goodreads.com/book/show/313605",
-		"cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1631383737l/313605._SY475_.jpg"
-	},
-	{
 		"title": "Escaping the Build Trap: How Effective Product Management Creates Real Value",
 		"author": "Melissa Perri",
 		"rating": null,
 		"reading": true,
 		"read": null,
-		"href": "https://www.goodreads.com/book/show/42611483",
-		"cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1541158637l/42611483._SY475_.jpg"
+		"href": "https://hardcover.app/books/escaping-the-build-trap",
+		"cover": "https://assets.hardcover.app/edition/30432742/f436a3a6-703d-4c2f-bc27-f232fff43011.jpg"
+	},
+	{
+		"title": "Competing Against Luck: The Story of Innovation and Customer Choice",
+		"author": "Clayton M. Christensen",
+		"rating": null,
+		"reading": true,
+		"read": null,
+		"href": "https://hardcover.app/books/competing-against-luck",
+		"cover": "https://assets.hardcover.app/external_data/2281180/e2c821c97d1a5d12904a528f41a243323d95ffea.jpeg"
+	},
+	{
+		"title": "Getting to Yes: Negotiating Agreement Without Giving In",
+		"author": "Roger Fisher",
+		"rating": null,
+		"reading": true,
+		"read": null,
+		"href": "https://hardcover.app/books/getting-to-yes",
+		"cover": "https://assets.hardcover.app/edition/22499954/692abfa9-a4b2-4602-bf00-167742eb3a0f.jpg"
+	},
+	{
+		"title": "Idea to Traction: Stop Building SaaS Nobody Wants in the Age of AI",
+		"author": "Rob Walling",
+		"rating": null,
+		"reading": false,
+		"read": "2026-12-09",
+		"href": "https://hardcover.app/books/idea-to-traction",
+		"cover": "https://assets.hardcover.app/external_data/4862696/69df645ba03fd1a31318c601f60dee1fe1aac664.jpeg"
+	},
+	{
+		"title": "Ready, Fire, Aim: Zero to $100 Million in No Time Flat",
+		"author": "Michael Masterson",
+		"rating": null,
+		"reading": false,
+		"read": "2026-11-25",
+		"href": "https://hardcover.app/books/ready-fire-aim",
+		"cover": "https://assets.hardcover.app/external_data/3506659/6eb89f5022708af3c550b7c1a1f30f56308d57c7.jpeg"
+	},
+	{
+		"title": "The Design of Everyday Things",
+		"author": "Donald A. Norman",
+		"rating": 4.5,
+		"reading": false,
+		"read": "2026-10-30",
+		"href": "https://hardcover.app/books/the-design-of-everyday-things",
+		"cover": "https://assets.hardcover.app/edition/30422850/93b17c0b08996fa715916de185a6a47643298e7c.jpeg"
 	},
 	{
 		"title": "$100M Offers: How To Make Offers So Good People Feel Stupid Saying No",
@@ -23,26 +59,26 @@
 		"rating": 4,
 		"reading": false,
 		"read": "2026-09-29",
-		"href": "https://www.goodreads.com/book/show/58612786",
-		"cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1627034891l/58612786._SX318_.jpg"
+		"href": "https://hardcover.app/books/100m-offers",
+		"cover": "https://assets.hardcover.app/edition/30432728/330601a6aa677dc6aea5375f355ff5c8aa1310f2.jpeg"
 	},
 	{
-		"title": "$100M Leads: How to Get Strangers To Want To Buy Your Stuff (Acquisition.com $100M Series)",
+		"title": "$100M Leads: How to Get Strangers To Want To Buy Your Stuff",
 		"author": "Alex Hormozi",
 		"rating": 5,
 		"reading": false,
 		"read": "2026-09-23",
-		"href": "https://www.goodreads.com/book/show/196239284",
-		"cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1691740604l/196239284._SY475_.jpg"
+		"href": "https://hardcover.app/books/100m-leads",
+		"cover": "https://assets.hardcover.app/external_data/61623949/d65b91796208fc5b2224f42fdc507923c37faf1a.jpeg"
 	},
 	{
-		"title": "Deploy Empathy: A Practical Guide to Interviewing Customers",
+		"title": "Deploy Empathy",
 		"author": "Michele Hansen",
 		"rating": 4,
 		"reading": false,
 		"read": "2026-09-09",
-		"href": "https://www.goodreads.com/book/show/58713729",
-		"cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1628265894l/58713729._SY475_.jpg"
+		"href": "https://hardcover.app/books/deploy-empathy",
+		"cover": "https://assets.hardcover.app/edition/30432652/11950618-L.jpg"
 	},
 	{
 		"title": "Without Their Permission: How the 21st Century Will Be Made, Not Managed",
@@ -50,8 +86,8 @@
 		"rating": 2,
 		"reading": false,
 		"read": "2026-08-15",
-		"href": "https://www.goodreads.com/book/show/17333428",
-		"cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1370840494l/17333428.jpg"
+		"href": "https://hardcover.app/books/without-their-permission",
+		"cover": "https://assets.hardcover.app/external_data/59346802/1d003321f80a600321ffbc1aa7c9da900aa4d243.jpeg"
 	},
 	{
 		"title": "Contagious: Why Things Catch On",
@@ -59,17 +95,17 @@
 		"rating": 3,
 		"reading": false,
 		"read": "2026-08-10",
-		"href": "https://www.goodreads.com/book/show/15801967",
-		"cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1376783352l/15801967.jpg"
+		"href": "https://hardcover.app/books/contagious",
+		"cover": "https://assets.hardcover.app/external_data/4243948/dc01782561080e5018e495df56bef32c36678e7f.jpeg"
 	},
 	{
-		"title": "Explosive Growth: A Few Things I Learned While Growing To 100 Million Users - And Losing $78 Million",
-		"author": "Cliff Lerner",
+		"title": "Explosive Growth: A Few Things I Learned While Growing to 100 Million Users and Losing $78 Million: Ultimate Startup Playbook in Entrepreneurship, Business Strategy, Online Marketing, Leadership & PR",
+		"author": "Daniel Greenberg",
 		"rating": null,
 		"reading": false,
 		"read": "2026-07-23",
-		"href": "https://www.goodreads.com/book/show/36607149",
-		"cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1510859615l/36607149._SY475_.jpg"
+		"href": "https://hardcover.app/books/explosive-growth",
+		"cover": "https://assets.hardcover.app/edition/30395076/content.jpeg"
 	},
 	{
 		"title": "Get Scalable: The Operating System Your Business Needs To Run and Scale Without You",
@@ -77,8 +113,8 @@
 		"rating": null,
 		"reading": false,
 		"read": "2026-07-13",
-		"href": "https://www.goodreads.com/book/show/201157130",
-		"cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1702684530l/201157130._SY475_.jpg"
+		"href": "https://hardcover.app/books/get-scalable",
+		"cover": null
 	},
 	{
 		"title": "Traction: A Startup Guide to Getting Customers",
@@ -86,17 +122,17 @@
 		"rating": null,
 		"reading": false,
 		"read": "2026-07-07",
-		"href": "https://www.goodreads.com/book/show/22091581",
-		"cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1400128208l/22091581.jpg"
+		"href": "https://hardcover.app/books/traction",
+		"cover": "https://assets.hardcover.app/external_data/3393503/e0cc33fbc74a508040dfbead0f329de7a1e400ef.jpeg"
 	},
 	{
-		"title": "How Big Things Get Done: The Surprising Factors That Determine the Fate of Every Project, from Home Renovations to Space Exploration and Everything In Between",
+		"title": "How Big Things Get Done: The Surprising Factors That Determine the Fate of Every Project, from Home Renovations to Space Exploration and Everything in Between",
 		"author": "Bent Flyvbjerg",
 		"rating": 3,
 		"reading": false,
 		"read": "2026-06-25",
-		"href": "https://www.goodreads.com/book/show/61327449",
-		"cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1663709589l/61327449.jpg"
+		"href": "https://hardcover.app/books/how-big-things-get-done",
+		"cover": "https://assets.hardcover.app/editions/30696115/824007639435287.jpg"
 	},
 	{
 		"title": "The SaaS Playbook: Build a Multimillion-Dollar Startup Without Venture Capital",
@@ -104,61 +140,25 @@
 		"rating": 4,
 		"reading": false,
 		"read": "2026-06-05",
-		"href": "https://www.goodreads.com/book/show/178816351",
-		"cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1686975255l/178816351._SY475_.jpg"
+		"href": "https://hardcover.app/books/the-saas-playbook",
+		"cover": "https://assets.hardcover.app/edition/30691821/5764bfee-983f-466f-8155-f63c32035528.jpg"
 	},
 	{
-		"title": "The Innovator's Dilemma: The Revolutionary Book that Will Change the Way You Do Business",
+		"title": "The Innovator's Dilemma: When New Technologies Cause Great Firms to Fail",
 		"author": "Clayton M. Christensen",
 		"rating": 4,
 		"reading": false,
 		"read": "2026-05-28",
-		"href": "https://www.goodreads.com/book/show/2615",
-		"cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1347654027l/2615.jpg"
+		"href": "https://hardcover.app/books/the-innovators-dilemma",
+		"cover": "https://assets.hardcover.app/edition/25485494/29c8a24c7a128cfa65ffb590cd840984b58a794a.jpeg"
 	},
 	{
-		"title": "The Thinking Machine: Jensen Huang, Nvidia, and the World's Most Coveted Microchip",
+		"title": "The Thinking Machine",
 		"author": "Stephen Witt",
 		"rating": 3,
 		"reading": false,
 		"read": "2026-05-06",
-		"href": "https://www.goodreads.com/book/show/211399783",
-		"cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1741381542l/211399783._SY475_.jpg"
-	},
-	{
-		"title": "London Falling: A Mysterious Death in a Gilded City and a Family's Search for Truth",
-		"author": "Patrick Radden Keefe",
-		"rating": 4,
-		"reading": false,
-		"read": "2026-04-17",
-		"href": "https://www.goodreads.com/book/show/238226991",
-		"cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1751942777l/238226991._SY475_.jpg"
-	},
-	{
-		"title": "Good Strategy Bad Strategy: The Difference and Why It Matters",
-		"author": "Richard P. Rumelt",
-		"rating": 3,
-		"reading": false,
-		"read": "2026-04-06",
-		"href": "https://www.goodreads.com/book/show/11721966",
-		"cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1360570381l/11721966.jpg"
-	},
-	{
-		"title": "So You've Been Publicly Shamed",
-		"author": "Jon Ronson",
-		"rating": null,
-		"reading": false,
-		"read": "2026-04-05",
-		"href": "https://www.goodreads.com/book/show/22571552",
-		"cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1413749614l/22571552.jpg"
-	},
-	{
-		"title": "The Mom Test: How to talk to customers & learn if your business is a good idea when everyone is lying to you",
-		"author": "Rob Fitzpatrick",
-		"rating": 5,
-		"reading": false,
-		"read": "2026-03-09",
-		"href": "https://www.goodreads.com/book/show/52283963",
-		"cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1566473431l/52283963._SX318_SY475_.jpg"
+		"href": "https://hardcover.app/books/the-thinking-machine-2025",
+		"cover": "https://assets.hardcover.app/edition/31959642/eaf608d13266ff1b4c8db5632b2c73ba149b6eaf.jpeg"
 	}
 ]

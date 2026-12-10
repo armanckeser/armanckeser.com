@@ -3,7 +3,8 @@ import type { Book } from "../shelf"
 /**
  * Reads my books from Hardcover's GraphQL API at build time. Goodreads retired
  * its RSS feeds in October 2026, and Hardcover has no public feed, so this
- * needs a personal token (read:me and read:library) in HARDCOVER_TOKEN.
+ * needs a personal token in HARDCOVER_TOKEN, scoped read:me:content,
+ * read:library:public and read:catalog:data, so it can only see what is public.
  * See https://docs.hardcover.app/api/getting-started.
  */
 
@@ -44,7 +45,10 @@ function bookOf(entry: Entry, reading: boolean): Book {
 	const rating = Number(entry.rating)
 	return {
 		title: entry.book.title,
-		author: entry.book.contributions[0]?.author?.name ?? "",
+		author: (entry.book.contributions[0]?.author?.name ?? "").replace(
+			/\s+/g,
+			" "
+		),
 		// Hardcover rates in halves, and leaves an unrated book null.
 		rating: rating > 0 ? rating : null,
 		reading,
