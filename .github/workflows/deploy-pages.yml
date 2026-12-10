@@ -28,6 +28,7 @@ jobs:
       - run: bun run build
         env:
           GH_PAT: ${{ secrets.GH_PAT }}
+          HARDCOVER_TOKEN: ${{ secrets.HARDCOVER_TOKEN }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build

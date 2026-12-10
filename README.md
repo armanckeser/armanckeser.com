@@ -14,7 +14,7 @@ bun run dev
 - SvelteKit, with posts written as [mdsvex](https://mdsvex.pngwn.io/) `.svx` files in `src/content/writing/`.
 - Deployed to GitHub Pages on every push to `main`.
 - `/cms` is a studio where Claude and I write posts together, next to the rendered page. [AGENTS.md](AGENTS.md) is its guide.
-- Films and books come from my public Letterboxd and Goodreads feeds.
+- Films and books come from my public Letterboxd feed and my Hardcover library.
 
 Dev setup, the studio, writing posts, deploying and checks are in [CONTRIBUTING.md](CONTRIBUTING.md).
 

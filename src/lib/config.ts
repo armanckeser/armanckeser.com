@@ -25,8 +25,8 @@ export const profiles = [
 /** My Letterboxd member name: the films on the home page come from its feed. */
 export const letterboxd = "armanckeser"
 
-/** My Goodreads user id: the books on the home page come from its shelves. */
-export const goodreads = "63918545"
+/** My Hardcover username: the books on the home page come from its library. */
+export const hardcover = "armanckeser"
 
 /**
  * My Buttondown username. Empty until the list exists: the signup form on
