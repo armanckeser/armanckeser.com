@@ -50,7 +50,7 @@ const structuredData = $derived([
 <!-- How far through the page you are, drawn along the header's bottom edge. -->
 <div class="progress" aria-hidden="true"></div>
 
-<div class="column mx-auto max-w-[46rem] pb-16 sm:px-6">
+<div class="column mx-auto max-w-[46rem] pb-16 sm:px-6" class:endless={data.meta.ending}>
 	<PostSheet
 		title={data.meta.title}
 		description={data.meta.description}
@@ -114,6 +114,18 @@ const structuredData = $derived([
 		:global(:is(h1, h2, h3, h4):hover .anchor-link) {
 			opacity: 1;
 		}
+	}
+
+	/* A sheet with no bottom edge, which BlackHole.svelte fades into the dark. */
+	.endless :global(.post) {
+		min-height: 110vh;
+		padding-bottom: 35vh;
+		border-radius: 0;
+		box-shadow: none;
+	}
+
+	.endless :global(.masthead) {
+		background: hsl(var(--paper));
 	}
 
 	.progress {

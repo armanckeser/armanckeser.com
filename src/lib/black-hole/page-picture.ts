@@ -1,13 +1,18 @@
+/** How dark the page is on its way down: shares of its height, and of black. */
+export type Dusk = [at: number, dark: number][]
+
 /**
  * Draws what is on screen of a post onto a canvas, so it can be fed to the
  * black hole. Browsers offer no way to photograph a page, so this repeats it:
  * the room, the sheet, its rule, and every letter where the browser put it.
  * It knows words on a sheet, not figures: a post with those needs more here.
  */
-export function drawPage(post: HTMLElement, scrolledTo: number) {
+export function drawPage(
+	post: HTMLElement,
+	scrolledTo: number,
+	{ width, height, dusk }: { width: number; height: number; dusk: Dusk }
+) {
 	const canvas = document.createElement("canvas")
-	const width = document.documentElement.clientWidth
-	const height = innerHeight
 	const density = Math.min(devicePixelRatio, 3)
 	canvas.width = Math.round(width * density)
 	canvas.height = Math.round(height * density)
@@ -25,32 +30,8 @@ export function drawPage(post: HTMLElement, scrolledTo: number) {
 
 	const masthead = post.querySelector(".masthead") ?? post
 	const sheet = post.getBoundingClientRect()
-	const { boxShadow, borderBottomLeftRadius } = getComputedStyle(post)
-	const corner = Number.parseFloat(borderBottomLeftRadius) || 0
-	const paper = (grown: number) => {
-		pen.beginPath()
-		pen.roundRect(
-			sheet.x - grown,
-			sheet.y - grown,
-			sheet.width + 2 * grown,
-			sheet.height + 2 * grown,
-			[0, 0, corner, corner]
-		)
-		pen.fill()
-	}
 	pen.fillStyle = getComputedStyle(masthead).backgroundColor
-	for (const [, colour, x, y, blur, spread] of boxShadow.matchAll(
-		/(rgba?\([^)]*\)) (\S+)px (\S+)px (\S+)px (\S+)px/g
-	)) {
-		pen.shadowColor = colour
-		// Shadows are cast in the canvas's own pixels, whatever its scale.
-		pen.shadowOffsetX = Number(x) * density
-		pen.shadowOffsetY = Number(y) * density
-		pen.shadowBlur = Number(blur) * density
-		paper(Number(spread))
-	}
-	pen.shadowColor = "transparent"
-	paper(0)
+	pen.fillRect(sheet.x, sheet.y, sheet.width, sheet.height)
 
 	const rule = getComputedStyle(masthead, "::after")
 	const top = masthead.getBoundingClientRect()
@@ -104,6 +85,13 @@ export function drawPage(post: HTMLElement, scrolledTo: number) {
 				}
 		}
 	}
+
+	pen.translate(0, -shift)
+	const dark = pen.createLinearGradient(0, 0, 0, height)
+	for (const [at, share] of dusk)
+		dark.addColorStop(at, `rgb(0 0 0 / ${share})`)
+	pen.fillStyle = dark
+	pen.fillRect(0, 0, width, height)
 	return {
 		canvas,
 		/** The last full stop, as a share of the screen from its top left. */
