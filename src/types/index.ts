@@ -6,6 +6,8 @@ export interface BlogPost {
 	published?: boolean
 	/** Site path of a hand-made 1200x630 social card; a generated one is used otherwise. */
 	image?: string
+	/** What the page ends in, in place of the comments and links under a post. */
+	ending?: "black-hole"
 	slug: string
 }
 

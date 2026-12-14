@@ -72,6 +72,11 @@ automatically.
 Svelte components can be imported into a post for custom interactives, see
 `sixth-year.svx` using `CommitmentGrid`.
 
+`ending: black-hole` in the frontmatter replaces everything under the post (comments, links,
+footer) with a black hole that grows out of the last full stop and eats the page as you scroll.
+It redraws the page from its text (`src/lib/black-hole/page-picture.ts`), so use it on posts
+that are only words.
+
 ## Rooms
 
 The site is a terminal, and that stays its chrome everywhere (header, section labels,

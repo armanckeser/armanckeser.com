@@ -60,36 +60,42 @@ const structuredData = $derived([
 		<data.content />
 	</PostSheet>
 
-	<FollowAlong />
+	{#if data.meta.ending === "black-hole"}
+		{#await import("$lib/components/BlackHole.svelte") then { default: BlackHole }}
+			<BlackHole />
+		{/await}
+	{:else}
+		<FollowAlong />
 
-	<Discussions threads={data.discussions} />
+		<Discussions threads={data.discussions} />
 
-	<div class="mt-10 px-5 sm:px-0">
-		<Giscus
-			id="comments"
-			term="comments"
-			repo="armanckeser/armanckeser.com"
-			repoId="R_kgDOMS8yoA"
-			category="General"
-			categoryId="DIC_kwDOMS8yoM4CpgZA"
-			mapping="pathname"
-			strict="0"
-			reactionsEnabled="1"
-			emitMetadata="0"
-			inputPosition="bottom"
-			theme={mode.current === "dark" ? "noborder_dark" : "noborder_light"}
-			lang="en"
-			loading="lazy"
-		></Giscus>
-	</div>
+		<div class="mt-10 px-5 sm:px-0">
+			<Giscus
+				id="comments"
+				term="comments"
+				repo="armanckeser/armanckeser.com"
+				repoId="R_kgDOMS8yoA"
+				category="General"
+				categoryId="DIC_kwDOMS8yoM4CpgZA"
+				mapping="pathname"
+				strict="0"
+				reactionsEnabled="1"
+				emitMetadata="0"
+				inputPosition="bottom"
+				theme={mode.current === "dark" ? "noborder_dark" : "noborder_light"}
+				lang="en"
+				loading="lazy"
+			></Giscus>
+		</div>
 
-	{#if others.length}
-		<aside class="mt-12 px-3 sm:px-0" aria-labelledby="more-writing">
-			<h2 id="more-writing" class="mb-3 px-1 font-mono text-sm font-normal text-muted-foreground sm:px-0">
-				<span class="text-accent" aria-hidden="true">❯</span> ls -t ~/writing | head -{others.length}
-			</h2>
-			<PostListing posts={others} minutes={data.minutes} more={{ href: "/writing", label: "cd ~/writing" }} />
-		</aside>
+		{#if others.length}
+			<aside class="mt-12 px-3 sm:px-0" aria-labelledby="more-writing">
+				<h2 id="more-writing" class="mb-3 px-1 font-mono text-sm font-normal text-muted-foreground sm:px-0">
+					<span class="text-accent" aria-hidden="true">❯</span> ls -t ~/writing | head -{others.length}
+				</h2>
+				<PostListing posts={others} minutes={data.minutes} more={{ href: "/writing", label: "cd ~/writing" }} />
+			</aside>
+		{/if}
 	{/if}
 </div>
 
