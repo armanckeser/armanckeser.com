@@ -21,10 +21,13 @@ RUN --mount=type=cache,target=/root/.bun/install/cache \
 COPY docker-entrypoint.sh /docker-entrypoint.sh
 RUN chmod +x /docker-entrypoint.sh
 
+# GOMEMLIMIT is for esbuild, which otherwise keeps hundreds of MB after compiling
+# the site. It is a soft limit: esbuild collects garbage sooner, it never fails.
 ENV PORT=3000 \
 	STUDIO=1 \
 	REPO_PATH=/app/repo \
-	NODE_OPTIONS=--max-old-space-size=1536
+	NODE_OPTIONS=--max-old-space-size=1536 \
+	GOMEMLIMIT=128MiB
 EXPOSE 3000
 
 ENTRYPOINT ["/docker-entrypoint.sh"]
