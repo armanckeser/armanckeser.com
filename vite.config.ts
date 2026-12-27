@@ -54,8 +54,34 @@ function keepStudioOpen(): Plugin {
 	}
 }
 
+/**
+ * The terminal's shell (just-bash) imports node:zlib for gzip and friends, which
+ * browsers don't have. Vite's own stand-in has no named exports, so the build
+ * would fail; with this one, only those commands do.
+ */
+function noZlibInBrowser(): Plugin {
+	const id = "\0no-zlib"
+	return {
+		name: "no-zlib-in-browser",
+		apply: "build",
+		enforce: "pre",
+		resolveId: (source, _importer, { ssr }) =>
+			source === "node:zlib" && !ssr ? id : undefined,
+		load: loaded =>
+			loaded === id
+				? "const no = () => { throw new Error('not available in the browser') }\nexport { no as gzipSync, no as gunzipSync }\nexport const constants = {}"
+				: undefined,
+	}
+}
+
 export default defineConfig({
-	plugins: [wasm(), topLevelAwait(), sveltekit(), keepStudioOpen()],
+	plugins: [
+		noZlibInBrowser(),
+		wasm(),
+		topLevelAwait(),
+		sveltekit(),
+		keepStudioOpen(),
+	],
 	server: {
 		fs: {
 			allow: [searchForWorkspaceRoot(process.cwd()), ...linkedModules()],
@@ -101,6 +127,10 @@ export default defineConfig({
 			"clsx",
 			"devalue",
 			"style-to-object",
+			"@ui-sdk/svelte/drawer",
+			"@wterm/dom",
+			"@wterm/just-bash",
+			"just-bash",
 		],
 	},
 	test: {

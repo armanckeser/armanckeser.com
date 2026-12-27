@@ -95,6 +95,20 @@ page walks through all four as bands (`.room.band`), and the header takes the co
 whichever is on screen. Anything new should go in the room it belongs to and read the
 ordinary tokens (`bg-background`, `text-accent`), not bring its own palette.
 
+## The terminal
+
+`/` or Ctrl/Cmd+K, or the prompt in the header, opens a real bash shell over the page.
+Its parts are open source: [wterm](https://github.com/vercel-labs/wterm) draws the
+terminal and edits the line, [just-bash](https://github.com/vercel-labs/just-bash) runs
+the commands in the browser, and the drawer is UI SDK's. All of it loads on first use.
+
+`src/lib/terminal/shell.ts` holds what is ours: the home directory (every post, project
+and list as a file, built by `siteTree`) and the commands that move the page (`open`,
+`theme`, `exit`; the page also follows `cd`). A new page needs a line in `siteTree`.
+
+`shell.ts` reads private fields of wterm's `BashShell`, so the wterm versions are pinned
+exactly. Run `bun run test` after bumping them.
+
 ## Films and books
 
 `/api/films` is built from the public RSS feed of my Letterboxd diary
@@ -139,7 +153,6 @@ bun run lint      # biome
 bun run check     # svelte-check
 ```
 
-`bun run test` runs vitest, which currently has no test files and therefore exits
-non-zero. CI does not run it. Formatting is enforced on commit via husky and
+CI does not run `bun run test` (vitest), so run it before pushing. Formatting is enforced on commit via husky and
 lint-staged.
 
