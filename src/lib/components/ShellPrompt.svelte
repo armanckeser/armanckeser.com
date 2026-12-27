@@ -6,7 +6,7 @@ import { Clock, GitBranch } from "lucide-svelte"
 import { toggleMode } from "mode-watcher"
 import { tick } from "svelte"
 import Cwd from "./Cwd.svelte"
-import ShellInput from "./ShellInput.svelte"
+import ShellButton from "./ShellButton.svelte"
 
 // Empty until mounted: the page is prerendered, and a baked-in time would be wrong for everyone.
 let currentTime = $state("")
@@ -60,10 +60,10 @@ function handleThemeSwitch(e: MouseEvent) {
   )}
   aria-label="Application header"
 >
-  <div class="grid h-full grid-cols-[minmax(0,1fr)_auto] items-center gap-4 font-mono text-sm sm:grid-cols-3">
+  <div class="grid h-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 font-mono text-sm sm:grid-cols-3 sm:gap-4">
     <Cwd />
 
-    <ShellInput />
+    <ShellButton />
 
     <div class="flex shrink-0 items-center gap-2 justify-self-end">
       <div class="flex items-center gap-2 text-accent">
