@@ -16,7 +16,7 @@ const external = $derived(link?.href.startsWith("http"))
   <!-- The label is the terminal's, the same in every room. -->
   <div class="flex items-center gap-3">
     <div class="h-px w-12 bg-accent/30 md:w-16"></div>
-    <h2 {id} class="font-mono text-xl font-medium tracking-tight text-primary md:text-2xl">
+    <h2 {id} class="scroll-mt-24 font-mono text-xl font-medium tracking-tight text-primary md:text-2xl">
       {title}
     </h2>
     {#if link}

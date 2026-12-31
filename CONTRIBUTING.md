@@ -77,6 +77,13 @@ footer) with a black hole that grows out of the last full stop and eats the page
 It redraws the page from its text (`src/lib/black-hole/page-picture.ts`), so use it on posts
 that are only words.
 
+## What the home page leads with
+
+- **Projects:** `PINNED` and `LISTED` in `src/lib/projects.ts` set which ones come first and
+  which stay a text line. A project gets a card when its repo has `img/cover.png`.
+- **Popular posts:** `popular` in `src/lib/config.ts`, by file name. They are left out of the
+  cards, which show the newest three of the rest.
+
 ## Rooms
 
 The site is a terminal, and that stays its chrome everywhere (header, section labels,

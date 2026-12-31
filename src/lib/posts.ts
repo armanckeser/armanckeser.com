@@ -37,3 +37,21 @@ export function getPosts(): BlogPost[] {
 		.filter(isVisible)
 		.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 }
+
+// The rest are one link away, in the full index.
+const NEWEST = 3
+
+/**
+ * The home page's posts: the popular ones, in the order they are named, and the
+ * newest of the others, so that no post shows twice. A name without a post is
+ * skipped. Takes posts newest first.
+ */
+export function homePosts(posts: BlogPost[], popular: string[]) {
+	const named = (name: string) =>
+		posts.find(p => p.slug.split("/").pop() === name)
+	const hits = popular.map(named).filter(p => p !== undefined)
+	return {
+		popular: hits,
+		newest: posts.filter(p => !hits.includes(p)).slice(0, NEWEST),
+	}
+}

@@ -22,6 +22,14 @@ export const profiles = [
 	"https://dev.to/armanckeser",
 ]
 
+/** The posts listed as popular on the home page, by file name, in this order. */
+export const popular = [
+	"ai-words-2026",
+	"jellyfin-flow",
+	"restarting-fixes-windows",
+	"redirecting-x-com",
+]
+
 /** My Letterboxd member name: the films on the home page come from its feed. */
 export const letterboxd = "armanckeser"
 

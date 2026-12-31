@@ -26,6 +26,24 @@ export type Project = {
 	preview: string | null
 }
 
+// These lead the list, in this order; everything else follows in the order given.
+const PINNED = ["stard", "jellymeme", "kumbara", "wishlist"]
+
+// These get a line of `ls -l` rather than a tile, even when they have a cover.
+const LISTED = ["downstream"]
+
+const rank = (name: string) => {
+	const i = PINNED.indexOf(name)
+	return i === -1 ? PINNED.length : i
+}
+
+/** The order projects are shown in, and which of them get a tile. */
+export const arrange = (projects: Project[]): Project[] =>
+	projects
+		.map(p => (LISTED.includes(p.name) ? { ...p, cover: null } : p))
+		// The sort is stable, so unpinned projects keep their order.
+		.sort((a, b) => rank(a.name) - rank(b.name))
+
 /** Where a click on the project should go: the running app if there is one. */
 export const projectHref = (p: Pick<Project, "homepage" | "url">) =>
 	p.homepage ?? p.url
