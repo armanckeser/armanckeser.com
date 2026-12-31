@@ -8,7 +8,7 @@ const { projects } = $props<{ projects: Project[] }>()
 const shown = $derived(projects.filter((p: Project) => p.cover))
 const rest = $derived(projects.filter((p: Project) => !p.cover))
 
-// The newest project leads as a wide card. On a two-column grid an odd one out
+// The first project leads as a wide card. On a two-column grid an odd one out
 // would leave a hole, so the last card goes wide too.
 const wide = (i: number, n: number) => i === 0 || (i === n - 1 && n % 2 === 0)
 

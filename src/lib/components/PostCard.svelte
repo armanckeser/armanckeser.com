@@ -9,7 +9,6 @@ const {
 	href,
 	excerpt = [],
 	minutes,
-	featured = false,
 } = $props<{
 	title: string
 	description?: string
@@ -18,7 +17,6 @@ const {
 	/** The post's opening paragraphs, which run off the bottom of the card. */
 	excerpt?: string[]
 	minutes?: number
-	featured?: boolean
 }>()
 </script>
 
@@ -27,7 +25,7 @@ const {
   same masthead, the same opening lines. Opening it grows this sheet into the
   page itself (data-sheet; see the root layout).
 -->
-<article class="card sheet" class:featured data-sheet={href.split("/").pop()} use:tilt>
+<article class="card sheet" data-sheet={href.split("/").pop()} use:tilt>
   <div class="masthead">
     <p class="meta font-mono">
       <time datetime={date}>{formatDate(date)}</time>{#if minutes}<span aria-hidden="true">·</span>{minutes} min read{/if}
@@ -165,39 +163,10 @@ const {
     }
   }
 
-  /* The newest post leads at full width: masthead on the left, the page beside it. */
   @media (min-width: 768px) {
     .card {
       height: 24rem;
       padding: 2rem 2rem 0;
-    }
-
-    .card.featured {
-      flex-direction: row;
-      gap: 3rem;
-      height: 22rem;
-      padding: 2.5rem 2.5rem 0;
-    }
-
-    .featured .masthead {
-      width: 44%;
-    }
-
-    .featured .title {
-      font-size: clamp(2rem, 3vw, 2.75rem);
-      line-height: 1.06;
-    }
-
-    .featured .dek {
-      font-size: 1.125rem;
-    }
-
-    .featured .opening {
-      padding-top: 0;
-      padding-left: 3rem;
-      border-top: 0;
-      border-left: 1px solid hsl(var(--ink) / 0.12);
-      font-size: 0.9375rem;
     }
   }
 </style>
